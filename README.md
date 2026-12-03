@@ -3,23 +3,6 @@
 My favorite coding skills for Claude Code and the Antigravity CLI (`agy`),
 shared across machines.
 
-| Skill | What it covers |
-| --- | --- |
-| `coding-guidelines` | One responsibility per file, how to split files cleanly, and minimal comments. Applies to all languages. |
-| `cpp-coding` | Plain C++20, naming, data members via `this->`, library layout, includes, and treating third-party frameworks as plain libraries. |
-| `rust-coding` | One unit per file in Rust, separating traits from their impls, flat `mod.rs` re-exports, and visibility conventions. |
-| `python-coding` | Python packages: `src` layout and `pyproject.toml`, one unit per module, `__init__.py` re-exports, strict `mypy`, `ruff` formatting and linting, and frozen-dataclass configs populated from `argparse`. |
-| `scripting` | Shell for short command sequences, Python once logic gets complex, and style conventions for both. |
-| `recap` | Catches up on a topic from a previous chat transcript, cross-checked against git, and continues the work when asked. |
-| `listen-tags` | Watches saved files for `@ai` comments and answers or applies each one in place with an `@claude` reply underneath. |
-| `memory-cleanup` | Prunes a project's memory down to what the code and docs do not already record, then fixes its links and index. |
-| `commit` | Writes English commit messages and PR titles/descriptions in Simplified Technical English, using bracketed type tags (`[feat]`, `[fix]`, `[doc]`, `[refactor]`, `[test]`, `[chore]`) and bulleted change lists. |
-| `typst-assistant` | Watches a Typst project for `// @ai` notes in source files, applies each note, inspects the rendered page, and replies under the note. |
-| `doc-writing` | Process for technical docs: verify claims against source, choose an audience, draft section by section, and test on a fresh reader. Uses `asd-ste100` for prose. |
-| `asd-ste100` | Writes and rewrites technical English in Simplified Technical English for both people and agents: short sentences, active voice, one instruction per sentence, no semicolons. Third-party; see below. |
-| `gui-testing` | Inspects and drives GUI apps on macOS without interrupting the user: headless Chrome, Electron apps in background mode (transparent, never activated, dialogs and menus stubbed), and window screenshots. Drives pages via the Chrome DevTools Protocol. |
-| `business-writing` | Writes and rewrites Chinese business text for clients and partners (decks, proposals, letters): fixes colloquial phrasing, template-like AI wording, and weak positioning while preserving every fact and number. Includes one third-party reference; see below. |
-
 ## Install
 
 ```sh
