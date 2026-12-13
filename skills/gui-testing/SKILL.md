@@ -1,11 +1,11 @@
 ---
 name: gui-testing
-description: Looks at and drives GUI apps on this Mac without disturbing the user, who keeps working on the same screen. Takes screenshots of web pages, Electron apps and windows of any app, and clicks and types in pages over the Chrome DevTools Protocol. Use whenever you need to see how a change looks, check a layout or render, or test a UI by hand, e.g. "截个图看看", "看看效果", "跑起来看一下", "check the rendering", "take a screenshot of the window", "test it in the app".
+description: Take screenshots, check layouts, and test UI behavior on macOS for requests like “截个图看看” or “跑起来看一下”. Background testing supports web pages and Electron apps launched from source. Other windows support screenshots only.
 ---
 
 # GUI testing
 
-The user works on the same Mac while you test. So:
+Run tests in the background so the user can keep typing in the active window.
 
 - Never move the real mouse, send real key events, or bring an app to the front.
 - Do not use AppleScript `activate`, `keystroke` or `click`. Use `open` only with `-g`.

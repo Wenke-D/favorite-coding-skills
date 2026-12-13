@@ -1,14 +1,16 @@
 ---
 name: scripting
-description: Shell or Python for scripts, and the style of each - when a script is complex enough for Python, rewriting a shell script that keeps growing, what has to stay shell (environment setup, job scripts), and conventions for Python and bash scripts. Use whenever writing, extending or reviewing a shell or Python script, a Makefile recipe, CI step or job script that runs commands, or a Bash command with loops or parsing in it.
+description: Write, extend, or review shell and Python scripts, including deciding when to switch from Bash to Python. Also applies to Makefile recipes, CI steps, job scripts, and Bash commands with loops or parsing.
 ---
 
 # Scripting
 
-Shell for a few commands in a row, Python as soon as there is logic. Load
-the general `coding-guidelines` skill too: these rules win where the two
-differ. A project's CLAUDE.md or memory can add to both or override them;
-follow the project where they differ.
+If a Bash script starts to need its own argument parser or retry logic,
+it's time to move that work to Python.
+
+Load `coding-guidelines` too. These scripting rules take precedence over
+the general guide, and the project's `CLAUDE.md` or memory takes precedence
+over both.
 
 ## Shell or Python
 

@@ -1,11 +1,13 @@
 ---
 name: commit
-description: Writes git commit messages, and the titles and descriptions of pull requests. Use whenever you make, amend or reword a commit or open a PR, including requests like "commit this", 提交, 提交一下 or commit 一下.
+description: Write Git commit messages and pull request titles and descriptions. Use when creating, amending, or rewording a commit or opening a PR, including requests like “提交一下” or “commit this”.
 ---
 
 # Commit
 
-A commit message has a subject line, one blank line and a body. The subject line tells what the commit does. The body lists the changes in the commit:
+Write a subject line that makes sense on its own in `git log --oneline`.
+For a small change, that may be the whole message. Otherwise, leave a
+blank line and list the changes in the body.
 
 ```text
 [feat] Add a --json option to the list command
@@ -16,13 +18,11 @@ A commit message has a subject line, one blank line and a body. The subject line
 - Add tests for --json in tests/list_test.py.
 ```
 
-A small commit has only the subject line (see Body).
-
 ## Language and style
 
 - Write the commit message in English.
 - Use a different language only when an instruction of the project tells you to, for example its CLAUDE.md or CONTRIBUTING.md. Earlier commits in a different language are not such an instruction.
-- Write the subject line and the body in plain English: short sentences, active voice, simple tenses, no semicolons, one name for one thing.
+- Name the specific change in plain English. For example, `[fix] Keep the search box focused after a refresh` tells a reviewer more than `[fix] Improve search behavior`.
 - After the tag, start the subject line with an imperative verb, such as Add, Fix, Move or Remove. Start each body item with one too.
 - In a different language, keep the English tags and the format of the message. Apply the other rules where that language lets you.
 

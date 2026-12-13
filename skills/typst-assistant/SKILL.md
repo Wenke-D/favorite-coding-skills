@@ -1,19 +1,19 @@
 ---
 name: typst-assistant
-description: Watches the .typ files of a Typst project for "// @ai" notes that the user writes beside a line. Does what each note asks, renders the page to check the result, and answers in the file under the note. Use when the user wants to give feedback on Typst slides or documents in the source instead of the chat. Also use when the user runs /typst-assistant or asks to start the note watcher, e.g. "开批注监听", "看批注", "I'll comment in the source", "set up the listener like yesterday".
+description: Watch Typst files (.typ) for // @ai comments, make the requested edits, check the rendered pages, and reply in the source. Use for /typst-assistant, “开批注监听”, “看批注”, or requests to leave feedback directly in a Typst document or slide deck.
 ---
 
 # Typst assistant
 
-The user writes a note beside a line of a `.typ` file and saves the file:
+The user can ask for a change right next to the text in a `.typ` file.
 
 ```typst
 - Our solver scales to 4k GPUs  // @ai too strong, soften it
 ```
 
-A watcher sends each new note to this session. You do what the note asks
-and answer in the file, under the note. Each discussion stays beside the
-text it is about.
+When the user saves the file, the watcher sends the note to this session.
+Make the edit, check the rendered page, and reply just below the note.
+If the user asked a question, answer it there too.
 
 ## Steps
 

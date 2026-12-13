@@ -1,21 +1,21 @@
 # favorite-coding-skills
 
-My favorite coding skills for Claude Code and the Antigravity CLI (`agy`),
-shared between machines.
+I use these skills with Claude Code and the Antigravity CLI (`agy`).
+Keeping them in one repo makes it easy to share them across machines.
 
-| Skill | What it covers |
+| Skill | What I use it for |
 | --- | --- |
-| `coding-guidelines` | One file, one thing, and how to split a file; comments kept to a strict minimum. All languages. |
-| `cpp-coding` | Plain C++20, naming, data members via `this->`, library layout, includes, third-party frameworks as plain libraries. |
-| `rust-coding` | One thing per file in Rust terms, a trait apart from its impls, `mod.rs` with flat re-exports, visibility. |
-| `scripting` | Shell only for a few commands in a row, Python once a script gets complex; style for both. |
-| `recap` | Catches up on the last topic of a previous chat from its saved transcript, checked against git, and carries on with it when asked. |
-| `memory-cleanup` | Prunes a project's memory to what the code and docs can't tell, then fixes its links and index. |
-| `commit` | Writes commit messages and PR titles and descriptions in plain English. A subject line starts with a type tag (`[feat]`, `[fix]`, `[doc]`, `[refactor]`, `[test]` or `[chore]`) and a list of the changes follows it. |
-| `typst-assistant` | Watches a Typst project for `// @ai` notes in the source, does what each note asks, checks the rendered page and answers under the note. |
-| `doc-writing` | The process for technical documents: check each claim against the source, choose the reader, draft section by section, test the draft on a fresh reader. |
-| `gui-testing` | Looks at and drives GUI apps on macOS while the user keeps working: headless Chrome, Electron apps in a background mode (invisible, never active, dialogs and menus stubbed), and screenshots of any window. Pages are driven over the Chrome DevTools Protocol. |
-| `business-writing` | Writes and rewrites Chinese business text for clients and partners, such as decks, proposals and letters. Fixes colloquial words, template-like phrasing and weak positioning, and keeps every fact and number. One reference file is third party, see below. |
+| [coding-guidelines](skills/coding-guidelines/SKILL.md) | Deciding when to split a file, where to put a helper function, and when a comment is worth adding. |
+| [cpp-coding](skills/cpp-coding/SKILL.md) | Writing C++20 with consistent names and header layouts, even when a library like OpenFOAM has its own conventions. |
+| [rust-coding](skills/rust-coding/SKILL.md) | Splitting Rust traits and implementations across files while keeping imports stable for callers. |
+| [scripting](skills/scripting/SKILL.md) | Choosing between shell and Python, including when to rewrite a growing Bash script. |
+| [gui-testing](skills/gui-testing/SKILL.md) | Testing web pages and Electron apps in the background on macOS, or taking a screenshot of a window without switching apps. |
+| [recap](skills/recap/SKILL.md) | Picking up a topic from an earlier chat and checking which changes made it into Git. |
+| [memory-cleanup](skills/memory-cleanup/SKILL.md) | Cleaning up stale or duplicate notes in Claude Code’s project memory and fixing broken links in `MEMORY.md`. |
+| [commit](skills/commit/SKILL.md) | Writing commit messages and pull requests in English, with titles like `[fix] Keep the search box focused after a refresh`. |
+| [doc-writing](skills/doc-writing/SKILL.md) | Writing and reviewing technical docs, checking examples against the code, and finding gaps that might trip up a new reader. |
+| [typst-assistant](skills/typst-assistant/SKILL.md) | Leaving `// @ai` comments in a Typst file and getting replies right below them. The agent checks the rendered page after each edit. |
+| [business-writing](skills/business-writing/SKILL.md) | Drafting and editing Chinese proposals, slides, and emails for clients and partners without overstating what a product can do. |
 
 ## Install
 
@@ -30,15 +30,19 @@ git clone <this repo> ~/projects/favorite-coding-skills
 - `~/.gemini/config/skills/<name>` for Antigravity: the CLI, the app and the
   IDE all read it.
 
-Re-run it after adding or removing a skill: it also removes the link of a
-skill that is no longer in `skills/`. In a running `agy`, run `/skills reload`
-after that. Editing a skill through either folder edits this repo; commit
-and push from here.
+If you add or remove a skill, rerun `install.sh` to update the links.
+The script removes broken links that point back into this repo’s `skills/`
+directory. If `agy` is already running, run `/skills reload` afterward.
 
-`recap` reads only the saved chats of the agent that runs it. For
-Antigravity it reads the CLI's own databases, whose format has no
-documentation, so a new CLI version can break it. `memory-cleanup` works on the memory folder of Claude Code.
-Antigravity has no memory folder of its own.
+Edits you make through either link change the files in this repo.
+Commit and push from here.
+
+`recap` can only search chats from the agent you’re using. In Antigravity,
+it reads the CLI’s local databases. Their format is undocumented, so a CLI
+update could break `recap`.
+
+`memory-cleanup` always works on Claude Code’s memory for the current
+project. Antigravity has no memory folder of its own.
 
 ## Third-party material
 

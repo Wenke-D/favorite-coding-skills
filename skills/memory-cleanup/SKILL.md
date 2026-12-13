@@ -1,19 +1,19 @@
 ---
 name: memory-cleanup
-description: Prunes this project's memory folder (the file memory of Claude Code, also from the Antigravity CLI) to what the code and docs don't already record, then fixes its links and the MEMORY.md index. Use when the user runs /memory-cleanup or asks to clean up, tidy, prune, shrink or review memory, e.g. "清理一下 memory", "整理记忆", "memory 太乱了", or says memories are stale, duplicated or wrong.
+description: Review and clean up Claude Code’s project memory, even when running from the Antigravity CLI. Use for /memory-cleanup, requests like “整理记忆”, or reports of stale, incorrect, or duplicate entries. Repair links and the MEMORY.md index.
 ---
 
 # Memory cleanup
 
-Memory holds only what the code and the docs can't tell:
+Keep only information the code and docs don't already capture.
 
-- the user's preferences and rules for working;
-- the reasons behind decisions that would otherwise be undone;
-- facts outside the repos: the machine, clusters, accounts, tools, other
-  people's systems;
-- important milestones.
+- The user's preferences and working rules
+- Reasons for decisions that someone might otherwise undo
+- Details about machines, clusters, accounts, tools, or external systems
+- Important milestones
 
-Everything else goes:
+Remove entries in the following categories. If an entry is the only
+record of an open task, keep it until the user agrees to move it.
 
 - **Progress**: dated updates, "next", "in progress", "open", "still
   deciding", logs of runs and results. The recap skill brings back where the

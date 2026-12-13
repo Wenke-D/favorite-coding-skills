@@ -1,21 +1,21 @@
 ---
 name: rust-coding
-description: Use alongside coding-guidelines for any Rust project (.rs files).
+description: Organize Rust types, traits, and impl blocks across files and manage visibility and re-exports. Use with coding-guidelines for all Rust work (.rs files).
 ---
 
 # Rust style
 
-These rules cover a project's own Rust code. Load the general
-`coding-guidelines` skill too: these Rust rules win where the two differ. A
-project's CLAUDE.md or memory can add to both or override them; follow the
-project where they differ.
+Keep the public API stable as you split the project's Rust code into files.
+Load `coding-guidelines` too. These Rust rules take precedence over the
+general guide, and the project's `CLAUDE.md` or memory takes precedence
+over both.
 
-## One thing per file
+## How to split a module
 
-- In Rust a thing is one type with its inherent methods, one trait, one
-  group of impls that map the same kind of thing, one macro or one free
-  function. The file is named after it: `book_id.rs`, `machine_column.rs`,
-  `entity_macro.rs`. `book/book.rs` is fine.
+- Keep a type and its inherent methods together. Give each trait, group
+  of related impls, macro, or free function its own file too. Name the
+  file after what it defines, as in `book_id.rs`, `machine_column.rs`,
+  or `entity_macro.rs`. `book/book.rs` is fine.
 - A trait and its impls live apart. The trait has its own file, and the
   impls are grouped by what they map, one group per file: `column.rs` (the
   trait), `machine_column.rs` (`i64`, `i32`, `bool`, `String`),

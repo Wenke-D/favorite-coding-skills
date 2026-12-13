@@ -1,14 +1,14 @@
 ---
 name: cpp-coding
-description: Use alongside coding-guidelines for any C++ project (.cpp, .hpp) and OpenFOAM (.H, .C files).
+description: Apply C++20 conventions for naming, member access, headers, and library layout. Use with coding-guidelines for all C++ projects (.cpp and .hpp), including OpenFOAM (.H and .C).
 ---
 
 # C++ style
 
-These rules cover a project's own C++ code. Load the general
-`coding-guidelines` skill too: these C++ rules win where the two differ. A
-project's CLAUDE.md or memory can add to both or override them; follow the
-project where they differ.
+Use these conventions for the project's own C++ code, even when it links
+against a framework with a different style. Load `coding-guidelines` too.
+These C++ rules take precedence over the general guide, and the project's
+`CLAUDE.md` or memory takes precedence over both.
 
 ## Plain C++20
 

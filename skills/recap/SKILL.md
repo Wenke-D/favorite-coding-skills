@@ -1,26 +1,18 @@
 ---
 name: recap
-description: Recaps one topic of a previous chat with a coding agent (Claude Code or the Antigravity CLI) in this project, so that the current chat has its context. Use when the user wants to catch up on a topic from an earlier chat, or on how far it got. Use it instead of reading the agent's transcript files.
-
+description: Summarize where a previous chat in this project left off, either on a specific topic or on the last topic discussed. Use recap.py to read the current agent’s saved chats (Claude Code or the Antigravity CLI) and check progress against Git.
 ---
 
 # Recap
 
-Give the current chat the context of one topic from a previous chat. The
-user asks for a recap in one of two ways:
+Summarize one topic so the user can pick up where they left off.
 
-- **Without a topic**, e.g. "recap": the target is the last topic of the
-  last chat. Follow [Recap without a topic](#recap-without-a-topic).
-- **With a topic**, e.g. "recap the login bug": the target is that topic in
-  one of this project's chats. Follow [Recap with a topic](#recap-with-a-topic).
+- For “recap”, [find the last topic in the previous chat](#recap-without-a-topic).
+- For “recap the login bug”, [search this project's chats for that topic](#recap-with-a-topic).
 
-Read the chats with `recap.py`, in the folder of this `SKILL.md` file. Run it
-as `python3 <that folder>/recap.py`. `recap.py --help` shows what each
-command prints and what each option does. Run it when the output is not
-clear or you need another option.
-
-`recap.py` reads only the chats of the agent that runs it, Claude Code or the
-Antigravity CLI. It does not read the chats of the other agent.
+Run `python3 <skill directory>/recap.py` from the project directory.
+The script lives next to this file and reads only the current agent's
+chats. Use `--help` for options and a guide to the output.
 
 ## Topics
 

@@ -1,47 +1,37 @@
 ---
 name: coding-guidelines
-description: Coding rules for every project. They cover programming languages, scripts and build system files. Use whenever writing, editing, moving, commenting, refactoring or reviewing such code, even a one-line fix.
+description: Follow these file organization and commenting conventions when writing, changing, or reviewing code in any language. They also apply to scripts, build files, refactors, file moves, comment edits, and one-line fixes.
 ---
 
 # Coding guidelines
 
-These hold for every language. A language skill (`cpp-coding` for C++,
-`rust-coding` for Rust) adds its own rules and wins where the two differ; a
-project's CLAUDE.md or memory wins over both. When writing C++ or Rust, load
-`cpp-coding` or `rust-coding` too; when writing a shell or Python script, load
-`scripting`.
+These conventions apply across languages. For C++ or Rust, also load
+`cpp-coding` or `rust-coding`. For shell and Python scripts, load `scripting`.
+If the guidance conflicts, follow the project's `CLAUDE.md` or memory first,
+then the language or scripting skill, then this guide.
 
-## One file, one thing
+## What belongs in a file
 
-Modularity starts at the file: each file holds one thing.
+Give each file one responsibility. It might define a class, a model, an
+algorithm, or a group of closely related free functions. If you need “and”
+to describe what the file does, split it. Length alone is no reason to split.
 
-- **One responsibility per file.** A file holds one class, one model, one
-  algorithm or one group of free functions about a single concept, together
-  with the private helpers only it uses. You should be able to say what the
-  file is in a few words without "and"; if you need "and", it is two files.
-- **The file name names that thing.** Someone looking for the code of X
-  should find it by file name alone (`flamelet_table.cpp` holds
-  `FlameletTable`). A name like `utils`, `helpers` or `misc` means the file
-  has no single thing; give each piece its own file instead.
-- **New thing, new file.** Put new code in a file of its own rather than
-  appending it to an existing file because that file is nearby or already
-  open. Extend a file only when the code belongs to the thing it holds.
-- **Split when a file gains a second responsibility,** not because of its
-  length. A long file about one thing stays one file; a short file doing two
-  things gets split.
-- **Don't scatter one thing.** A small helper used by one file stays in that
-  file; it moves out only when a second file needs it. Files the language
-  pairs (a C++ `.hpp`/`.cpp`) count as one file here, and a file's tests
-  live in a matching test file.
-- **Directories group the files of one larger thing,** for example a model
-  and the parts only it uses in `models/fsd/`, so the tree reads like the
-  list of what the code does.
+When adding code, extend an existing file only if the new code serves the
+same purpose. Otherwise, create a file and name it so someone looking for
+`FlameletTable` can go straight to `flamelet_table.cpp`. Break up catch-all
+files like `utils`, `helpers`, and `misc` by responsibility.
+
+Keep private helpers with the code that uses them until a second file
+needs them. Treat a C++ header and its implementation as one file for
+this purpose. Put tests in a matching test file.
+
+Group related files in a directory. For example, `models/fsd/` can hold
+the FSD model and the components used only by that model.
 
 ## Splitting existing code
 
-When a file you touch already mixes things, point it out or split it in a
-separate commit, apart from changes in behaviour, so each diff stays easy to
-review. The split itself:
+If a file you touch already has several responsibilities, flag it or
+split it in a separate commit so reviewers can check the move on its own.
 
 - **A pure move.** No behaviour changes and no public path changes.
 - **Comments travel with their code.** A section header in the old file
