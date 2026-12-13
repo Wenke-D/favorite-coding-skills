@@ -2,7 +2,8 @@
 # Links every skill in skills/ into the skill folders of Claude Code
 # (~/.claude/skills) and Antigravity (~/.gemini/config/skills), so both load
 # it for all projects and edits land in this repo. A real directory already in
-# the way is left alone; remove it by hand after checking it.
+# the way is left alone; remove it by hand after checking it. A link into
+# skills/ whose skill is gone is removed.
 set -euo pipefail
 
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -18,6 +19,12 @@ for target in "${targets[@]}"; do
             echo "linked $link"
         else
             echo "skipped $name: $link exists and is not a symlink" >&2
+        fi
+    done
+    for link in "$target"/*; do
+        if [ -L "$link" ] && [ ! -e "$link" ] && [[ $(readlink "$link") == "$repo"/skills/* ]]; then
+            rm "$link"
+            echo "removed $link"
         fi
     done
 done

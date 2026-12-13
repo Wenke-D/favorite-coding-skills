@@ -22,7 +22,7 @@ A small commit has only the subject line (see Body).
 
 - Write the commit message in English.
 - Use a different language only when an instruction of the project tells you to, for example its CLAUDE.md or CONTRIBUTING.md. Earlier commits in a different language are not such an instruction.
-- Load the asd-ste100 skill. Write the subject line and the body in its STE-flavored mode: short sentences, active voice, simple tenses, no semicolons, one name for one thing.
+- Write the subject line and the body in plain English: short sentences, active voice, simple tenses, no semicolons, one name for one thing.
 - After the tag, start the subject line with an imperative verb, such as Add, Fix, Move or Remove. Start each body item with one too.
 - In a different language, keep the English tags and the format of the message. Apply the other rules where that language lets you.
 
