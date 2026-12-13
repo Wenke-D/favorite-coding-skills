@@ -18,11 +18,11 @@ chats. Use `--help` for options and a guide to the output.
 
 A topic covers these prompts:
 
-- **Start:** a prompt that opens a new subject: a new task or question,
+- **Start:** a prompt that introduces a new subject: a new task or question,
   "regarding X", "now let's ...", "next".
 - **Continuation:** a short follow-up, such as "yes, do it", "ok",
-  "also ...", a correction or a pasted error.
-- **End:** the prompt before the next prompt that opens a new subject.
+  "also ...", a correction, or a pasted error.
+- **End:** the prompt before the next prompt that introduces a new subject.
 
 ## Recap without a topic
 
@@ -41,42 +41,41 @@ A topic covers these prompts:
 ## Recap with a topic
 
 1. Run `recap.py --search '<pattern>'`. If no chat matches, try other
-   words, such as related terms, synonyms or the other language. Tell the
-   user only when these also find no chat.
-2. Pick the chat that matches best. The topic starts at the prompt `N` that
-   first raises it. To find where it ends, list the prompts of that chat
-   with `recap.py --chat <id> --from N --brief`.
+   terms, such as related words, synonyms, or the other language (e.g.,
+   Chinese vs. English). Tell the user only when these also find nothing.
+2. Pick the closest-matching chat. The topic starts at the prompt `N` that
+   first raises it. To find where it ends, list that chat's prompts with
+   `recap.py --chat <id> --from N --brief`.
 3. Print the topic from prompt `N` to prompt `M` with
    `recap.py --chat <id> --from N --to M`.
 4. Continue with [Check and write the recap](#check-and-write-the-recap).
 
 ## Check and write the recap
 
-1. If the project is a git repository, check the topic against git:
-   - `git log --oneline --since="<date and time of prompt N>"` shows what
-     was committed. The header line of `recap.py` gives the date. The prompt
-     list gives the time.
-   - `git status --short` on the files of the topic shows what is not
-     committed.
+1. If the project is a git repository, cross-check the topic against git:
+   - Run `git log --oneline --since="<date and time of prompt N>"` to see what
+     was committed. The `recap.py` header gives the date, and the prompt list
+     gives the time.
+   - Run `git status --short` on the topic's files to see uncommitted changes.
    - Check files outside this repository in their own repository.
 
-2. Write the recap in a few short lines:
+2. Summarize the recap in a few concise lines:
    - **Topic:** one line.
-   - **Done:** what the topic built, changed or decided, and what was
-     committed.
-   - **Files:** the files that the topic changed.
-   - **Stopped at:** finished, waiting on the user (give the open question),
-     or cut off in the middle of a step.
-   - **Next:** the step that the last reply proposed. Leave this line out if
-     the last reply proposed no step.
+   - **Done:** what was built, changed, or decided, and what was committed.
+   - **Files:** the files changed for this topic.
+   - **Stopped at:** finished, waiting on the user (state the open question),
+     or cut off mid-step.
+   - **Next:** the next step proposed in the last reply (omit this line if
+     none was proposed).
 
 ## Rules
 
-- One topic only. No section on what came before it.
-- Write the recap from the transcript and git only. Do not open source files
-  for it.
-- Read transcripts only through `recap.py`, never the files themselves:
+- Cover one topic only; do not include earlier topics.
+- Base the recap solely on the transcript and git. Do not open source files.
+- Always read transcripts through `recap.py`, never the raw files directly:
   the `.jsonl` files of Claude Code or the `.db` files of the Antigravity
-  CLI. They are large, and almost all of their content is tool output and
-  the agent's own context.
-- Say where git disagrees with the last reply, e.g. the last reply calls a change not committed, but it is committed now.
+  CLI. They are large and consist mostly of tool output and the agent's own
+  context.
+- Point out any discrepancy between git and the last reply (for example, when
+  the last reply describes a change as uncommitted, but it has since been
+  committed).

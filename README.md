@@ -3,20 +3,6 @@
 I use these skills with Claude Code and the Antigravity CLI (`agy`).
 Keeping them in one repo makes it easy to share them across machines.
 
-| Skill | What I use it for |
-| --- | --- |
-| [coding-guidelines](skills/coding-guidelines/SKILL.md) | Deciding when to split a file, where to put a helper function, and when a comment is worth adding. |
-| [cpp-coding](skills/cpp-coding/SKILL.md) | Writing C++20 with consistent names and header layouts, even when a library like OpenFOAM has its own conventions. |
-| [rust-coding](skills/rust-coding/SKILL.md) | Splitting Rust traits and implementations across files while keeping imports stable for callers. |
-| [scripting](skills/scripting/SKILL.md) | Choosing between shell and Python, including when to rewrite a growing Bash script. |
-| [gui-testing](skills/gui-testing/SKILL.md) | Testing web pages and Electron apps in the background on macOS, or taking a screenshot of a window without switching apps. |
-| [recap](skills/recap/SKILL.md) | Picking up a topic from an earlier chat and checking which changes made it into Git. |
-| [memory-cleanup](skills/memory-cleanup/SKILL.md) | Cleaning up stale or duplicate notes in Claude Code’s project memory and fixing broken links in `MEMORY.md`. |
-| [commit](skills/commit/SKILL.md) | Writing commit messages and pull requests in English, with titles like `[fix] Keep the search box focused after a refresh`. |
-| [doc-writing](skills/doc-writing/SKILL.md) | Writing and reviewing technical docs, checking examples against the code, and finding gaps that might trip up a new reader. |
-| [typst-assistant](skills/typst-assistant/SKILL.md) | Leaving `// @ai` comments in a Typst file and getting replies right below them. The agent checks the rendered page after each edit. |
-| [business-writing](skills/business-writing/SKILL.md) | Drafting and editing Chinese proposals, slides, and emails for clients and partners without overstating what a product can do. |
-
 ## Install
 
 ```sh
@@ -46,9 +32,9 @@ project. Antigravity has no memory folder of its own.
 
 ## Third-party material
 
-`skills/business-writing/references/ai-patterns.md` adapts 12 of the 31
-checks in [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) at
-commit `f4518a8`, with new examples for business text. The upstream MIT
+`skills/business-writing/references/ai-patterns.md` adapts 12 of the 31 checks
+in [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) at commit
+`f4518a8`, with new examples tailored to business text. The upstream MIT
 license is in `skills/business-writing/references/LICENSE-humanizer-zh`.
 
 ## Acknowledgements

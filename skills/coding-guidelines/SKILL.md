@@ -6,7 +6,9 @@ description: Follow these file organization and commenting conventions when writ
 # Coding guidelines
 
 These conventions apply across languages. For C++ or Rust, also load
-`cpp-coding` or `rust-coding`. For shell and Python scripts, load `scripting`.
+`cpp-coding` or `rust-coding`. For Python projects and packages,
+load `python-coding`. For shell scripts and standalone Python scripts,
+load `scripting`.
 If the guidance conflicts, follow the project's `CLAUDE.md` or memory first,
 then the language or scripting skill, then this guide.
 
@@ -33,31 +35,30 @@ the FSD model and the components used only by that model.
 If a file you touch already has several responsibilities, flag it or
 split it in a separate commit so reviewers can check the move on its own.
 
-- **A pure move.** No behaviour changes and no public path changes.
-- **Comments travel with their code.** A section header in the old file
-  becomes the new file's one-line comment.
-- **Verify it:** the build gives no new warnings, the tests pass, any
-  end-to-end script gives the same output before and after (diff it), and
-  any count the project tracks stays the same.
-- **Record it** in the project's journal if it keeps one (usually its
-  CLAUDE.md).
+- **Make it a pure move.** Do not change behavior or public paths.
+- **Move comments with their code.** Turn a section header from the old file
+  into the new file's top-level one-line comment.
+- **Verify the split:** the build produces no new warnings, tests pass, any
+  end-to-end script produces identical output before and after (diff it), and
+  any tracked counts stay unchanged.
+- **Record it** in the project's journal if it maintains one (usually
+  `CLAUDE.md`).
 
 ## Comments
 
-Keep comments to a strict minimum. Almost never add one, except:
+Keep comments to a strict minimum. Avoid adding them except:
 
-- on non-trivial code, to say why it does what it does (a constraint, a
-  workaround, a choice that would otherwise look wrong), not to restate
-  what each line does;
+- on non-trivial code, to explain *why* it works that way (a constraint,
+  workaround, or non-obvious choice), never to restate what each line does;
 - on function definitions whose arguments are not self-explanatory;
 - on class definitions and their members.
 
-Don't remove existing comments unless they are directly related to what you
-are changing. When a change makes a comment wrong, fix the comment in the
-same change.
+Do not remove existing comments unless they directly relate to what you are
+changing. When a change makes a comment inaccurate, update it in the same
+change.
 
-Comments describe the code as it is, not how it got there: no "added X",
-"now uses Y" or "changed from Z". That history belongs in the commit message.
+Describe the code as it is, not how it evolved: no "added X", "now uses Y", or
+"changed from Z". That history belongs in commit messages.
 
-The format of a comment (`//` or `/** */`, doc tags) follows the language
-skill or the project's own rule.
+Follow the language skill or the project's conventions for comment format
+(`//` vs. `/** */`, doc tags).
